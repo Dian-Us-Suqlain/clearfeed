@@ -1,0 +1,51 @@
+name: Clearfeed
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Clearfeed:
+    type: application
+    platform: iOS
+    sources:
+      - path: Clearfeed
+        excludes:
+          - "Resources/Filters"
+          - "Resources/Filters/**"
+      - path: Clearfeed/Resources/Filters
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).clearfeed
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Clearfeed
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+  ClearfeedTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ClearfeedTests]
+    dependencies:
+      - target: Clearfeed
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).clearfeed.tests
+schemes:
+  Clearfeed:
+    build:
+      targets:
+        Clearfeed: all
+    test:
+      targets: [ClearfeedTests]
